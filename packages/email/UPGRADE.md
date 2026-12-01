@@ -1,3 +1,41 @@
+# Upgrading to v7
+
+v7 moves to nodemailer 10 and MJML 5. Your templates and code stay the same;
+the work is in your dependencies.
+
+## MJML 5 and `@faire/mjml-react` 4
+
+The peer dependencies are now `mjml@^5` and `@faire/mjml-react@^4`
+(mjml-react 4 requires MJML 5, so they move together):
+```
+yarn add mjml@^5 @faire/mjml-react@^4
+```
+If you also have `@types/mjml` / `@types/mjml-core`, move them to `^5` as well.
+
+MJML 5 compiles asynchronously, and this library now awaits it.
+**Don't use nestjs-email v6 with MJML 5:** v6 reads the result synchronously
+and sends emails without an HTML body.
+
+MJML 5 changes the generated HTML: output is minified with htmlnano/cssnano,
+the `<body>` tag now comes from `mj-body`, and `mj-include` is ignored unless
+explicitly allowed. Preview your templates once after upgrading. See the
+[MJML 5 upgrade guide](https://github.com/mjmlio/mjml/releases/tag/v5.0.0).
+
+## nodemailer 10
+
+nodemailer now ships its own types, so `@types/nodemailer` is no longer a
+dependency. If you import nodemailer types directly, import them from
+`nodemailer` and remove `@types/nodemailer`.
+
+`MessageHeaders` is still `SendMailOptions`, but from nodemailer's own types,
+which are slightly different: address fields accept nested lists, and an
+`Address` has an optional `name`/`address`. `EmailMessage.primaryRecipients`
+returns that flattened list.
+
+Behavior changes from nodemailer 8–10 that only matter outside the SES transport:
+remote content (attachment `href`, OAuth2) now validates TLS certificates, and
+the `NoAuth` error code is `ENOAUTH`. Node 20+ is required.
+
 # Upgrading to v5
 
 v5 revamps everything from the public surface area to the underlying implementation.
