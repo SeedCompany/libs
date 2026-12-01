@@ -4095,6 +4095,12 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@seedcompany/rich-text@workspace:packages/rich-text":
+  version: 0.0.0-use.local
+  resolution: "@seedcompany/rich-text@workspace:packages/rich-text"
+  languageName: unknown
+  linkType: soft
+
 "@seedcompany/scripture@workspace:packages/scripture":
   version: 0.0.0-use.local
   resolution: "@seedcompany/scripture@workspace:packages/scripture"
