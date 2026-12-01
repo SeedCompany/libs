@@ -1,6 +1,6 @@
 {
   "name": "@seedcompany/rich-text",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Rich text (Tiptap/ProseMirror JSON) schema, validation, link safety & text helpers shared by Cord, Seed API & the investor portal",
   "license": "MIT",
   "engines": {
