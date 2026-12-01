@@ -1,0 +1,25 @@
+targets:
+  lint: {}
+
+  version:
+    options:
+      commitMessageFormat: >
+        release(${projectName}): ${version}
+      postTargets:
+        - rich-text:copy-assets-to-dist
+        - rich-text:adjust-package-exports
+        - rich-text:publish-npm
+        - rich-text:publish-github
+  copy-assets-to-dist:
+    options:
+      cwd: packages/rich-text
+  adjust-package-exports:
+    options:
+      cwd: packages/rich-text
+  publish-npm:
+    options:
+      distFolderPath: packages/rich-text/dist
+  publish-github:
+    options:
+      tag: ${tag}
+      notesStartTag: ${previousTag}
