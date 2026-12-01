@@ -50,6 +50,7 @@ const validateNode = (
   // text, so a long link is checked once, not once for each.
   checkedMarks = new Set<RichTextMark>(),
 ): string | undefined => {
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- stored JSON doesn't follow the types
   if (typeof node !== 'object' || node === null) {
     return 'Expected a node object';
   }
@@ -69,6 +70,7 @@ const validateNode = (
     if (checkedMarks.has(mark)) {
       continue;
     }
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- stored JSON doesn't follow the types
     if (typeof mark !== 'object' || mark === null) {
       return 'Expected a mark object';
     }

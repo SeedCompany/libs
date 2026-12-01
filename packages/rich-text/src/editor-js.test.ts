@@ -28,7 +28,9 @@ describe('isEditorJs', () => {
   });
 
   it('narrows a union of the two shapes', () => {
-    type EditorJs = { blocks: Array<{ type: string }> };
+    interface EditorJs {
+      blocks: Array<{ type: string }>;
+    }
     const value = doc() as ReturnType<typeof doc> | EditorJs;
     if (isEditorJs(value)) {
       expectTypeOf(value).toEqualTypeOf<EditorJs>();

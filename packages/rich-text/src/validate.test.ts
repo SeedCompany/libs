@@ -4,6 +4,9 @@ import { doc, item, link, paragraph, text } from './test-docs.js';
 import type { RichTextNode } from './types.js';
 import { validateRichText } from './validate.js';
 
+/** A node the types wouldn't allow, as stored JSON could hold. */
+const malformed = (node: unknown) => node as RichTextNode;
+
 // Ported from Cord API's RichTextDocument.validate tests, minus Editor.js,
 // which callers convert before validating.
 
@@ -158,7 +161,7 @@ describe('validateRichText', () => {
       'marks that are not a list',
       {
         type: 'doc',
-        content: [paragraph({ type: 'text', text: 'x', marks: {} } as never)],
+        content: [paragraph(malformed({ type: 'text', text: 'x', marks: {} }))],
       },
       'Node marks must be a list',
     ],
@@ -167,7 +170,7 @@ describe('validateRichText', () => {
       {
         type: 'doc',
         content: [
-          paragraph({ type: 'text', text: 'x', marks: [null] } as never),
+          paragraph(malformed({ type: 'text', text: 'x', marks: [null] })),
         ],
       },
       'Expected a mark object',
