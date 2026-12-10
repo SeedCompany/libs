@@ -19,6 +19,27 @@ Behavior changes from nodemailer 8–10 that only matter outside the SES transpo
 remote content (attachment `href`, OAuth2) now validates TLS certificates, and
 the `NoAuth` error code is `ENOAUTH`. Node 20+ is required.
 
+## MJML 5 (optional)
+
+From v7.1, both MJML 4 and MJML 5 are supported, so you can upgrade MJML on
+your own schedule. The peer dependencies accept `mjml@^4.15.3 || ^5` and
+`@faire/mjml-react@^3.5 || ^4`. mjml-react 4 requires MJML 5, so move them
+together:
+```
+yarn add mjml@^5 @faire/mjml-react@^4
+```
+If you also have `@types/mjml` / `@types/mjml-core`, move them to `^5` as well.
+
+MJML 5 compiles asynchronously, and this library awaits it from v7.1.
+**Don't use MJML 5 with an older version of this library:** older versions
+read the result synchronously and send emails without an HTML body.
+
+MJML 5 changes the generated HTML: output is minified with htmlnano/cssnano,
+the `<body>` tag now comes from `mj-body`, and `mj-include` is ignored unless
+explicitly allowed. Preview your templates once after upgrading. See the
+[MJML 5 upgrade guide](https://github.com/mjmlio/mjml/releases/tag/v5.0.0).
+If you call `@faire/mjml-react`'s own `render()` anywhere, it is async in v4.
+
 # Upgrading to v5
 
 v5 revamps everything from the public surface area to the underlying implementation.
