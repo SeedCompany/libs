@@ -1,3 +1,24 @@
+# Upgrading to v7
+
+v7 moves to nodemailer 10, which fixes a long list of security advisories
+that were never backported to nodemailer 7. Your templates, MJML version and
+code stay the same; for most apps the upgrade is only a version bump.
+
+## nodemailer 10
+
+nodemailer now ships its own types, so `@types/nodemailer` is no longer a
+dependency. If you import nodemailer types directly, import them from
+`nodemailer` and remove `@types/nodemailer`.
+
+`MessageHeaders` is still `SendMailOptions`, but from nodemailer's own types,
+which are slightly different: address fields accept nested lists, and an
+`Address` has an optional `name`/`address`. `EmailMessage.primaryRecipients`
+returns that flattened list.
+
+Behavior changes from nodemailer 8–10 that only matter outside the SES transport:
+remote content (attachment `href`, OAuth2) now validates TLS certificates, and
+the `NoAuth` error code is `ENOAUTH`. Node 20+ is required.
+
 # Upgrading to v5
 
 v5 revamps everything from the public surface area to the underlying implementation.

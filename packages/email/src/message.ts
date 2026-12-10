@@ -1,6 +1,6 @@
 import { type Many, many } from '@seedcompany/common';
 import { AsyncLocalStorage } from 'node:async_hooks';
-import type { SendMailOptions } from 'nodemailer';
+import type { Address, SendMailOptions } from 'nodemailer';
 import {
   type FunctionComponent as Component,
   createElement,
@@ -10,6 +10,16 @@ import {
 import type { HasRequiredKeys, ReadonlyDeep } from 'type-fest';
 
 export type MessageHeaders = ReadonlyDeep<SendMailOptions>;
+
+type AddressInput = MessageHeaders['to'] & {};
+
+// nodemailer 10 accepts arbitrarily nested address lists.
+const flattenAddresses = (
+  input: AddressInput,
+): ReadonlyArray<string | ReadonlyDeep<Address>> =>
+  Array.isArray(input)
+    ? (input as readonly AddressInput[]).flatMap(flattenAddresses)
+    : [input as string | ReadonlyDeep<Address>];
 
 export const asyncScope = Symbol('asyncScope');
 type WithAsyncScope = ReturnType<typeof AsyncLocalStorage.snapshot>;
@@ -65,11 +75,9 @@ export class EmailMessage<Props = undefined> {
     return this.body?.type.displayName ?? this.body?.type.name;
   }
 
-  get primaryRecipients(): ReadonlyArray<
-    string | Readonly<{ name: string; address: string }>
-  > {
+  get primaryRecipients(): ReadonlyArray<string | ReadonlyDeep<Address>> {
     const best = this.headers.to ?? this.headers.cc ?? this.headers.bcc;
-    return best ? many(best) : [];
+    return best ? flattenAddresses(best) : [];
   }
 
   withHeaders(headers: MessageHeaders) {

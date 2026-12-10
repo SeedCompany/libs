@@ -4061,7 +4061,6 @@ __metadata:
     "@types/html-to-text": "npm:^9.0.4"
     "@types/mjml": "npm:^4.7.4"
     "@types/mjml-core": "npm:^4.15.0"
-    "@types/nodemailer": "npm:^7.0.10"
     "@types/react": "npm:^19.2.14"
     "@types/react-dom": "npm:^19.2.3"
     dom-serializer: "npm:^2.0.0"
@@ -4070,7 +4069,7 @@ __metadata:
     html-to-text: "npm:^9.0.5"
     htmlparser2: "npm:^8.0.2"
     mjml: "npm:^4.15.3"
-    nodemailer: "npm:^7.0.5"
+    nodemailer: "npm:^10.6.6"
     open: "npm:^10.1.0"
     react: "npm:^19.2.4"
     react-dom: "npm:^19.2.4"
@@ -4916,15 +4915,6 @@ __metadata:
   dependencies:
     undici-types: "npm:~6.21.0"
   checksum: 10c0/9eecc4be04f1a8afbb8f8059b322fd0bbceeb02f96669bbaa52fb0b264c2e3269432a8833ada4be7b335e18d6b438b2d2c0274f5b3f54cc2081cb7c5374a6561
-  languageName: node
-  linkType: hard
-
-"@types/nodemailer@npm:^7.0.10":
-  version: 7.0.10
-  resolution: "@types/nodemailer@npm:7.0.10"
-  dependencies:
-    "@types/node": "npm:*"
-  checksum: 10c0/14e4389a71a154cad898c6ad21fbf12309f86fa504c6d11bf0911190697164f1c3b0c0d9f6cb425c189af73137cc49eb10dbb41574174bf822cfe37755b87c03
   languageName: node
   linkType: hard
 
@@ -11663,10 +11653,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nodemailer@npm:^7.0.5":
-  version: 7.0.5
-  resolution: "nodemailer@npm:7.0.5"
-  checksum: 10c0/8fcd417a5dc6cdde4193c3f27c8ae07f6998527578c1e70adfa5f2f00121471fcaa14abbf26b2a8c513ac8505c956f437aa2c2a693606eb0e8c68bc712698fa7
+"nodemailer@npm:^10.6.6":
+  version: 10.6.6
+  resolution: "nodemailer@npm:10.6.6"
+  checksum: 10c0/431d7b5eb30eb26da923e43bb94a9e7b0dad719ef81db5a71e3a57366757646c23bfad777c6e3d628ef095b187902389fea16102533e092a544345b9d26dd4df
   languageName: node
   linkType: hard
 
