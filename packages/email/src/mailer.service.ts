@@ -13,6 +13,7 @@ import {
   asyncScope,
   type Body,
   EmailMessage,
+  formatAddress,
   type MessageHeaders,
   SendableEmailMessage,
 } from './message.js';
@@ -67,7 +68,10 @@ export class MailerService {
       await this.sendMessage(rendered);
       return;
     }
-    const recipients = msg.primaryRecipients.join(', ');
+    const recipients = msg.primaryRecipients
+      .map(formatAddress)
+      .filter(Boolean)
+      .join(', ');
     this.logger.debug(
       `Would have sent ${msg.templateName ?? 'some'} email if enabled${
         // maybe be defined by render, which hasn't happened
