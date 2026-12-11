@@ -21,6 +21,30 @@ const flattenAddresses = (
     ? (input as readonly AddressInput[]).flatMap(flattenAddresses)
     : [input as string | ReadonlyDeep<Address>];
 
+/**
+ * Format an address for display, e.g. in logs:
+ * `Jane Doe <jane@example.com>`, or `Team: a@example.com, b@example.com;` for a group.
+ * @internal
+ */
+export const formatAddress = (addr: string | ReadonlyDeep<Address>): string => {
+  if (typeof addr === 'string') {
+    return addr;
+  }
+  // Quote a name that would be misread once addresses are joined into a list.
+  const name =
+    addr.name && /[",;:<>@()]/.test(addr.name)
+      ? JSON.stringify(addr.name)
+      : addr.name;
+  if (addr.group) {
+    const members = addr.group.map(formatAddress).filter(Boolean).join(', ');
+    return name ? `${name}: ${members};` : members;
+  }
+  if (name && addr.address) {
+    return `${name} <${addr.address}>`;
+  }
+  return addr.address ?? name ?? '';
+};
+
 export const asyncScope = Symbol('asyncScope');
 type WithAsyncScope = ReturnType<typeof AsyncLocalStorage.snapshot>;
 
