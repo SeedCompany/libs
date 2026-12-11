@@ -2,6 +2,22 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [7.0.0](https://github.com/SeedCompany/libs/compare/email-6.0.1...email-7.0.0) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* **email:** MessageHeaders now uses nodemailer's own types instead
+of @types/nodemailer. Address fields accept nested lists, an Address has
+an optional name/address, and primaryRecipients returns that flattened
+list.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+### Features
+
+* **email:** upgrade to nodemailer 10 ([#104](https://github.com/SeedCompany/libs/issues/104)) ([7664813](https://github.com/SeedCompany/libs/commit/7664813ff6351c7c4f2dd80a3af7d4b34d7233f2)), closes [#101](https://github.com/SeedCompany/libs/issues/101)
+
 ## [6.0.1](https://github.com/SeedCompany/libs/compare/email-6.0.0...email-6.0.1) (2026-02-19)
 
 
