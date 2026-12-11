@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [7.0.1](https://github.com/SeedCompany/libs/compare/email-7.0.0...email-7.0.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **email:** log address objects readably when sending is off ([#107](https://github.com/SeedCompany/libs/issues/107)) ([a7373b9](https://github.com/SeedCompany/libs/commit/a7373b9424d56299d8755080d87f57a915f8801d))
+
 ## [7.0.0](https://github.com/SeedCompany/libs/compare/email-6.0.1...email-7.0.0) (2026-12-11)
 
 
