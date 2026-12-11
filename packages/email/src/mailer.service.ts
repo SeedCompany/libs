@@ -3,7 +3,7 @@ import { ModuleRef } from '@nestjs/core';
 import { delay, many, type Many } from '@seedcompany/common';
 import { promises as fs } from 'fs';
 import { htmlToText } from 'html-to-text';
-import type { Readable } from 'node:stream';
+import { Readable } from 'node:stream';
 import openUrl from 'open';
 import { type FunctionComponent as Component, createElement } from 'react';
 import { temporaryFile as tempFile } from 'tempy';
@@ -202,10 +202,14 @@ function tryRenderText(text: MessageHeaders['text']) {
   if (!text) {
     return undefined;
   }
-  if (typeof text === 'string') {
-    return text;
+  const content =
+    typeof text === 'object' && 'content' in text ? text.content : text;
+  if (typeof content === 'string' || Buffer.isBuffer(content)) {
+    return content;
   }
-  return 'content' in text
-    ? text.content
-    : (text as string | Buffer | Readable);
+  if (content instanceof Readable) {
+    return content;
+  }
+  // A path/href reference: there is no inline text to preview.
+  return undefined;
 }
