@@ -150,7 +150,7 @@ export class MailerService {
     if (!mjml2html) {
       mjml2html = await import('mjml').then((m) => m.default);
     }
-    const res = mjml2html!(html);
+    const res = await mjml2html!(html);
     return res.html;
   }
 
