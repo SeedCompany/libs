@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [7.1.0](https://github.com/SeedCompany/libs/compare/email-7.0.1...email-7.1.0) (2026-12-14)
+
+
+### Features
+
+* **email:** support MJML 5 and @faire/mjml-react 4 ([#105](https://github.com/SeedCompany/libs/issues/105)) ([2d260b2](https://github.com/SeedCompany/libs/commit/2d260b2dc756a0315a770b11fde436f892ed38a3)), closes [#101](https://github.com/SeedCompany/libs/issues/101)
+
 ## [7.0.1](https://github.com/SeedCompany/libs/compare/email-7.0.0...email-7.0.1) (2026-12-11)
 
 
