@@ -33,8 +33,8 @@
     "tslib": "^2.5.0",
     "tsup": "^7.1.0",
     "typescript": "^5.9.3",
-    "unplugin-swc": "^1.5.1",
-    "vite": "^7.3.8",
+    "unplugin-swc": "^2.0.0",
+    "vite": "^8.4.4",
     "vitest": "^4.1.12",
     "yaml": "^2.2.1"
   },
@@ -52,7 +52,7 @@
     }
   },
   "engines": {
-    "node": ">=20"
+    "node": "^20.19.0 || >=22.12.0"
   },
   "workspaces": [
     "packages/*",
