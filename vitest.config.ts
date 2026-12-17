@@ -2,9 +2,8 @@ import swc from 'unplugin-swc';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-  esbuild: false,
   plugins: [
-    // Use SWC, instead of esbuild, for NestJS decorator metadata support
+    // Use SWC, instead of Oxc, for NestJS decorator metadata support
     swc.vite({
       jsc: {
         transform: {
